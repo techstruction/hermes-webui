@@ -2385,7 +2385,7 @@ window.renderTranscript=function(container, messages, opts){
           if(!_owns()) return;
           const blob=new Blob([buf]);
           const url=URL.createObjectURL(blob);
-          const audio=new Audio(url);
+          const audio=(window._ttsAudioEl?window._ttsAudioEl(url):new Audio(url));
           _playingEdgeAudio=audio;
           audio.onended=function(){
             if(_playingEdgeAudio===audio) _playingEdgeAudio=null;
@@ -2434,7 +2434,7 @@ window.renderTranscript=function(container, messages, opts){
         if(!res.ok) throw new Error((res.err&&res.err.message)||'TTS request failed');
         const blob=new Blob([res.buf],{type:res.type});
         const url = URL.createObjectURL(blob);
-        const audio = new Audio(url);
+        const audio = (window._ttsAudioEl?window._ttsAudioEl(url):new Audio(url));
         _playingEdgeAudio=audio;
         audio.onended = () => {
           if(_playingEdgeAudio===audio) _playingEdgeAudio=null;
@@ -2485,7 +2485,7 @@ window.renderTranscript=function(container, messages, opts){
         if(!res.ok) throw new Error((res.err&&res.err.message)||'TTS request failed');
         const blob=new Blob([res.buf],{type:res.type});
         const url = URL.createObjectURL(blob);
-        const audio = new Audio(url);
+        const audio = (window._ttsAudioEl?window._ttsAudioEl(url):new Audio(url));
         _playingEdgeAudio=audio;
         audio.onended = () => {
           if(_playingEdgeAudio===audio) _playingEdgeAudio=null;
@@ -2537,7 +2537,7 @@ window.renderTranscript=function(container, messages, opts){
         if(!res.ok) throw new Error((res.err&&res.err.message)||'TTS request failed');
         const blob=new Blob([res.buf],{type:res.type});
         const url = URL.createObjectURL(blob);
-        const audio = new Audio(url);
+        const audio = (window._ttsAudioEl?window._ttsAudioEl(url):new Audio(url));
         // Register with the shared handle (declared in ui.js, same global scope;
         // both scripts are fully evaluated before any voice interaction) so
         // stopTTS() — called from _deactivate() — can actually pause hands-free
